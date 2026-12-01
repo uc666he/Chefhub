@@ -1,26 +1,33 @@
 @import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  body {
+    /* Fixed: Changed @layer to @apply */
+    @apply bg-slate-50 text-slate-900 transition-colors duration-500 selection:bg-emerald-500 selection:text-white;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Support for dark mode applied to the html tag */
+  .dark body {
+    @apply bg-slate-950 text-slate-100;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Smooth scrolling for that "premium" feel */
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  /* This creates the frosted-glass effect for your cards */
+  .glass-card {
+    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-2xl border border-white/20 shadow-2xl;
+  }
+
+  /* Use this to make your text pop over your background images */
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
 }
